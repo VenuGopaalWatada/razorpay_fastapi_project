@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Failed</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: #f8d7da;
+      text-align: center;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 450px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .error {
+      color: #dc3545;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>❌ Payment Failed</h1>
+    <p class="error"><b>Something went wrong.</b></p>
+
+    <p id="reason"></p>
+
+    <button onclick="goHome()">Try Again</button>
+  </div>
+
+  <script>
+    // get ?reason=xxxx from URL
+    const params = new URLSearchParams(window.location.search);
+    const reason = params.get("reason") || "Unknown Error";
+
+    document.getElementById("reason").innerText = "Reason: " + reason;
+
+    function goHome() {
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>

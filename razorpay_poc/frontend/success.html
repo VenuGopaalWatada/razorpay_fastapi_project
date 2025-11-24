@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Success</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: #f4f4f4;
+      text-align: center;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 450px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .copy-btn {
+      background: #007bff;
+      color: white;
+    }
+
+    .home-btn {
+      background: #28a745;
+      color: white;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🎉 Payment Successful!</h1>
+    <p>Your payment was processed successfully.</p>
+
+    <label><b>Razorpay Transaction ID:</b></label>
+    <input id="paymentId" type="text" readonly />
+
+    <button class="copy-btn" onclick="copyText()">Copy</button>
+    <button class="home-btn" onclick="goHome()">Back to Home</button>
+  </div>
+
+  <script>
+    // Get ?payment_id=xxxx from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const paymentId = urlParams.get("payment_id");
+
+    // Set value in textbox
+    document.getElementById("paymentId").value = paymentId;
+
+    function copyText() {
+      const input = document.getElementById("paymentId");
+      input.select();
+      input.setSelectionRange(0, 99999); 
+      navigator.clipboard.writeText(input.value);
+      alert("Payment ID copied!");
+    }
+
+    function goHome() {
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>

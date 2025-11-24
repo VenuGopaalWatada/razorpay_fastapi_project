@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Razorpay Payment Simulation</title>
+</head>
+
+<body>
+  <h1>Razorpay Payment Simulation</h1>
+
+  <input id="amount" type="number" placeholder="Enter Amount" />
+  <button onclick="payNow()">Pay Now</button>
+
+  <h2 id="result"></h2>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <script>
+    async function payNow() {
+      const amount = document.getElementById("amount").value;
+
+      if (!amount || amount <= 0) {
+        alert("Please enter a valid amount");
+        return;
+      }
+
+      // Call FastAPI backend to create order
+      const orderRes = await fetch("http://127.0.0.1:8000/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount }),
+      });
+
+      const order = await orderRes.json();
+
+      var options = {
+        key: order.key,
+        amount: order.amount * 100,
+        currency: "INR",
+        name: "POC Payment",
+        description: "Test Transaction",
+        order_id: order.order_id,
+
+        // SUCCESS → redirect
+        handler: function (response) {
+          window.location.href =
+            `/success.html?payment_id=${response.razorpay_payment_id}`;
+        },
+
+        // FAILURE → redirect
+        modal: {
+          ondismiss: function () {
+            window.location.href =
+              "/failure.html?reason=Payment Cancelled by User";
+          }
+        }
+      };
+
+      var rzp1 = new Razorpay(options);
+
+      // Catch failure callback
+      rzp1.on("payment.failed", function (response) {
+        const reason = encodeURIComponent(response.error.description);
+        window.location.href = `/failure.html?reason=${reason}`;
+      });
+
+      rzp1.open();
+    }
+  </script>
+</body>
+</html>
